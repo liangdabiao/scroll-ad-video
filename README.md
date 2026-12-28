@@ -9,6 +9,9 @@
 
 滚动效网页： https://liangdabiao.github.io/scroll-ad-video/ 
 
+<img width="2103" height="1134" alt="image" src="https://github.com/user-attachments/assets/5b008bab-5595-46df-810f-84590a8c8fc3" />
+
+
 ## 是什么与能力
 
 - **只做网页转视频，零素材生成**：本工具从不调用任何生图或生视频模型，也不修改网页的动效逻辑。输入一个现成的滚动网页（纯代码 Canvas/WebGL/three.js 动效，或滚动逐帧擦片影片），输出带配音字幕的 MP4 广告片。
