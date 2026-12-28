@@ -1,6 +1,6 @@
 # 滚动效广告视频（scroll-ad-video）
 
-把「滚动就是播放键」的叙事网页（cinematic scroll / scrollytelling 网站）制作成带连贯口播配音、同步字幕和轻背景音乐的 **16:9 横屏 / 9:16 竖屏产品广告短视频 MP4**。
+本skill先制作滚动效广告网页，然后把「滚动就是播放键」的叙事网页（cinematic scroll / scrollytelling 网站）制作成带连贯口播配音、同步字幕和轻背景音乐的 **16:9 横屏 / 9:16 竖屏产品广告短视频 MP4**。
 灵感来自：Motionsites-AI/cinematic-scroll ，它是制作动效网页，我思考，为什么不直接再进一步，动效网页转为 动效视频！ 然后就做出来了，效果不错！
 
 ## 交付产品：  
