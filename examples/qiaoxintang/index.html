@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>侨新堂 · 遵古传承 道地正宗</title>
+<style>
+@font-face{font-family:NotoSerif;src:url(assets/fonts/noto-serif-700.woff2) format('woff2');font-weight:700;font-display:block}
+@font-face{font-family:NotoSerif;src:url(assets/fonts/noto-serif-600.woff2) format('woff2');font-weight:600;font-display:block}
+@font-face{font-family:Geist;src:url(assets/fonts/geist-500.woff2) format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:Geist;src:url(assets/fonts/geist-600.woff2) format('woff2');font-weight:600;font-display:block}
+:root{--red:#C7000B;--deep:#5C1117;--cream:#FBF5EE;--gold:#C8A15A;--ink:#2B1710;--pad:5.2vw}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow-x:clip;background:var(--cream);font-family:NotoSerif,serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#spacer{height:700vh;pointer-events:none}
+#stage{position:fixed;inset:0;overflow:hidden;background:var(--cream)}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:opacity,transform}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform}
+.latin{font-family:Geist,sans-serif}
+.cap{position:absolute;left:var(--pad);right:var(--pad);bottom:14vh;z-index:60;pointer-events:none;text-align:center;font-size:34px;letter-spacing:.08em;opacity:0;visibility:hidden}
+/* ---------- S1: original homepage reprise ---------- */
+#s1{background:#F7E9E4}
+#s1 .origin{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+#s1 .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,245,238,.94) 0%,rgba(251,245,238,.72) 42%,rgba(251,245,238,.05) 72%)}
+#s1 .brandbar{position:absolute;top:5vh;left:var(--pad);display:flex;align-items:center;gap:20px;z-index:5}
+#s1 .brandbar img{height:76px;width:auto}
+#s1 .brandbar .bar{width:2px;height:42px;background:var(--red)}
+#s1 .brandbar span{font-size:34px;font-weight:700;color:var(--red);letter-spacing:.14em}
+#s1 .headline{position:absolute;left:var(--pad);top:24vh;z-index:6}
+#s1 .headline .kicker{font-family:Geist;color:var(--red);font-size:34px;letter-spacing:.3em;margin-bottom:2vh}
+#s1 .headline h1{font-size:112px;font-weight:700;line-height:1.14;letter-spacing:.06em;color:var(--deep)}
+#s1 .headline h1 em{font-style:normal;color:var(--red)}
+#s1 .badges{position:absolute;left:var(--pad);top:66vh;display:flex;gap:24px;z-index:6}
+#s1 .badge{border:2px solid var(--red);color:var(--red);background:rgba(255,255,255,.86);padding:14px 26px;font-size:34px;font-weight:700;letter-spacing:.06em;opacity:0;transform:translateY(26px)}
+#s1 .curtain{position:absolute;top:0;bottom:0;width:50%;background:var(--red);z-index:20}
+#s1 .curtain.l{left:0}#s1 .curtain.r{right:0}
+/* ---------- S2: four pillars ---------- */
+#s2{background:#F6EDE4}
+#s2 .title{position:absolute;top:6vh;left:0;right:0;text-align:center;z-index:8}
+#s2 .title h2{font-size:76px;font-weight:700;color:var(--deep);letter-spacing:.12em}
+#s2 .title p{font-family:Geist;font-size:34px;color:var(--gold);letter-spacing:.32em;margin-top:1vh}
+#s2 .grid{position:absolute;left:var(--pad);right:var(--pad);top:22vh;bottom:16vh;display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;z-index:7}
+#s2 .cell{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 22px 46px rgba(92,17,23,.18);opacity:0}
+#s2 .cell img{width:100%;height:100%;object-fit:cover;display:block}
+#s2 .cell .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(43,12,8,.88),rgba(43,12,8,.06) 58%)}
+#s2 .cell .num{position:absolute;top:16px;left:20px;color:#fff;font-family:Geist;font-size:34px;font-weight:600}
+#s2 .cell .txt{position:absolute;left:20px;right:20px;bottom:22px;color:#fff}
+#s2 .cell .txt b{display:block;font-size:54px;letter-spacing:.1em;margin-bottom:6px}
+#s2 .cell .txt span{display:block;font-size:34px;line-height:1.35;color:#F9E9D6}
+/* ---------- S3: craft & use ---------- */
+#s3{background:#F5EBE2}
+#s3 .med{position:absolute;left:6vw;top:16vh;width:44vw;height:68vh;border-radius:50%;overflow:hidden;border:10px solid #fff;box-shadow:0 28px 70px rgba(60,18,10,.26);z-index:5}
+#s3 .med img{width:100%;height:100%;object-fit:cover}
+#s3 .cup{position:absolute;right:5vw;top:42vh;width:28vw;height:34vh;border-radius:50%;overflow:hidden;border:8px solid #fff;box-shadow:0 24px 58px rgba(60,18,10,.24);z-index:6}
+#s3 .cup img{width:100%;height:100%;object-fit:cover}
+#s3 .copy{position:absolute;right:var(--pad);top:13vh;width:44vw;z-index:8;text-align:right}
+#s3 .copy .seal{display:inline-block;background:var(--red);color:#fff;font-size:34px;padding:8px 24px;letter-spacing:.18em;margin-bottom:2vh}
+#s3 .copy h2{font-size:88px;line-height:1.22;color:var(--deep);letter-spacing:.04em}
+#s3 .copy h2 em{font-style:normal;color:var(--red)}
+#s3 .copy p{font-size:38px;line-height:1.6;color:#6E4A36;margin-top:3vh}
+/* ---------- S4: vintage years ---------- */
+#s4{background:var(--red)}
+#s4 .redbg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.28}
+#s4 .top{position:absolute;left:var(--pad);right:var(--pad);top:7vh;display:flex;align-items:flex-end;justify-content:space-between;z-index:8;color:#fff}
+#s4 .top h2{font-size:82px;letter-spacing:.08em}
+#s4 .top .yr{font-family:Geist;font-size:120px;font-weight:600;color:#F7D9A0;line-height:.9}
+#s4 .top .yr small{display:block;font-family:NotoSerif;font-size:34px;color:#fff;letter-spacing:.1em;text-align:right;margin-top:8px}
+#s4 .rail{position:absolute;left:0;top:28vh;height:58vh;display:flex;gap:2vw;align-items:center;z-index:7;will-change:transform}
+#s4 .card{width:29vw;height:54vh;flex:0 0 auto;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 24px 56px rgba(40,0,0,.4)}
+#s4 .card img{width:100%;height:100%;object-fit:cover}
+#s4 .line{position:absolute;left:var(--pad);right:var(--pad);bottom:13vh;height:3px;background:rgba(255,255,255,.45);z-index:8}
+#s4 .dot{position:absolute;top:-8px;width:19px;height:19px;border-radius:50%;background:#F7D9A0}
+/* ---------- S5: series ---------- */
+#s5{background:#F8F0E8}
+#s5 .title{position:absolute;top:7vh;left:var(--pad);right:var(--pad);z-index:8;display:flex;justify-content:space-between;align-items:baseline}
+#s5 .title h2{font-size:80px;color:var(--deep);letter-spacing:.08em}
+#s5 .title span{font-family:Geist;font-size:34px;color:var(--red);letter-spacing:.24em}
+#s5 .cards{position:absolute;left:var(--pad);right:var(--pad);top:24vh;bottom:15vh;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;z-index:7}
+#s5 .c{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 20px 48px rgba(92,17,23,.16);display:flex;flex-direction:column;opacity:0}
+#s5 .c img{width:100%;height:74%;object-fit:cover}
+#s5 .c .lab{padding:18px 20px;font-size:36px;font-weight:700;color:var(--deep);text-align:center;letter-spacing:.06em}
+/* ---------- S6: values ---------- */
+#s6{background:#4A1512}
+#s6 .bg{opacity:.18;filter:brightness(.5)}
+#s6 .title{position:absolute;top:6vh;left:var(--pad);right:var(--pad);color:#fff;z-index:8}
+#s6 .title h2{font-size:78px;letter-spacing:.1em}
+#s6 .title p{font-size:34px;color:#F3D3A4;margin-top:1vh}
+#s6 .rows{position:absolute;left:var(--pad);right:var(--pad);top:22vh;bottom:14vh;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:2vh 2.4vw;z-index:7}
+#s6 .v{border-left:6px solid var(--gold);padding:2.4vh 2.2vw;background:rgba(255,248,238,.08);display:flex;flex-direction:column;justify-content:center;opacity:0}
+#s6 .v .n{font-family:Geist;font-size:52px;color:#F3D3A4;line-height:1}
+#s6 .v h3{font-size:50px;color:#fff;margin:1vh 0;letter-spacing:.06em}
+#s6 .v p{font-size:34px;color:#F3DFC8;line-height:1.4}
+/* ---------- S7: finale ---------- */
+#s7{background:var(--red)}
+#s7 .bg{opacity:.22}
+#s7 .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:8;text-align:center;padding:0 6vw}
+#s7 .logo{height:104px;width:auto;background:#fff;padding:10px 26px;border-radius:6px;margin-bottom:4vh}
+#s7 h2{font-size:124px;color:#fff;letter-spacing:.14em;line-height:1.15}
+#s7 .rule{width:380px;height:3px;background:#F3D3A4;margin:3vh auto}
+#s7 p{font-size:46px;color:#FBE6C8;letter-spacing:.22em}
+#s7 .tags{display:flex;gap:22px;margin-top:4vh}
+#s7 .tags span{border:2px solid #F3D3A4;color:#fff;padding:10px 26px;font-size:34px;letter-spacing:.1em}
+/* ---------- portrait 9:16 ---------- */
+body.portrait #s1 .scrim{background:linear-gradient(to bottom,rgba(251,245,238,.98) 0%,rgba(251,245,238,.96) 52%,rgba(251,245,238,.14) 80%)}
+body.portrait #s1 .origin{object-position:62% center}
+body.portrait #s1 .brandbar{top:6vh}
+body.portrait #s1 .brandbar img{height:52px}
+body.portrait #s1 .brandbar span{font-size:25px}
+body.portrait #s1 .headline{left:0;right:0;top:18vh;text-align:center;padding:0 6vw}
+body.portrait #s1 .headline .kicker{font-size:24px}
+body.portrait #s1 .headline h1{font-size:66px}
+body.portrait #s1 .badges{left:0;right:0;top:64vh;justify-content:center;flex-wrap:wrap;gap:12px;padding:0 5vw}
+body.portrait #s1 .badge{font-size:24px;padding:10px 18px}
+body.portrait #s2 .title{top:6vh}
+body.portrait #s2 .title h2{font-size:46px}
+body.portrait #s2 .title p{font-size:24px}
+body.portrait #s2 .grid{top:19vh;bottom:16vh;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:2vh 3vw;left:5vw;right:5vw}
+body.portrait #s2 .cell .num{font-size:24px;left:12px;top:10px}
+body.portrait #s2 .cell .txt{left:12px;right:12px;bottom:12px}
+body.portrait #s2 .cell .txt b{font-size:36px}
+body.portrait #s2 .cell .txt span{font-size:23px;line-height:1.3}
+body.portrait #s3 .med{left:7vw;top:12vh;width:80vw;height:28vh;border-width:6px}
+body.portrait #s3 .cup{right:7vw;top:40vh;width:42vw;height:19vh;border-width:5px}
+body.portrait #s3 .copy{left:6vw;right:6vw;width:auto;top:60vh;text-align:left}
+body.portrait #s3 .copy .seal{font-size:23px;padding:5px 14px;margin-bottom:1vh}
+body.portrait #s3 .copy h2{font-size:42px;line-height:1.16}
+body.portrait #s3 .copy p{font-size:23px;margin-top:1vh;line-height:1.35}
+body.portrait #s4 .top{top:6vh;display:block;text-align:center}
+body.portrait #s4 .top h2{font-size:48px}
+body.portrait #s4 .top .yr{font-size:76px;margin-top:1vh}
+body.portrait #s4 .top .yr small{font-size:24px;text-align:center}
+body.portrait #s4 .rail{top:31vh;height:50vh;gap:4vw;padding-left:6vw}
+body.portrait #s4 .card{width:58vw;height:44vh}
+body.portrait #s4 .line{bottom:14vh}
+body.portrait #s5 .title{top:6vh;display:block;text-align:center}
+body.portrait #s5 .title h2{font-size:48px}
+body.portrait #s5 .title span{font-size:24px}
+body.portrait #s5 .cards{top:22vh;bottom:15vh;left:5vw;right:5vw;display:flex;gap:3vw;align-items:center}
+body.portrait #s5 .c{width:62vw;flex:0 0 auto;height:58vh}
+body.portrait #s5 .c img{height:76%}
+body.portrait #s5 .c .lab{font-size:25px;padding:12px}
+body.portrait #s6 .title{top:6vh}
+body.portrait #s6 .title h2{font-size:46px}
+body.portrait #s6 .title p{font-size:24px}
+body.portrait #s6 .rows{top:19vh;bottom:17vh;left:5vw;right:5vw;grid-template-columns:1fr;grid-template-rows:repeat(4,1fr);gap:1vh 0}
+body.portrait #s6 .v{padding:1vh 3vw;border-left-width:4px;display:grid;grid-template-columns:52px 1fr;align-items:center;column-gap:12px}
+body.portrait #s6 .v .n{font-size:30px;grid-row:1/3}
+body.portrait #s6 .v h3{font-size:34px;margin:0;white-space:nowrap}
+body.portrait #s6 .v p{font-size:23px;line-height:1.25}
+body.portrait #s7 .logo{height:64px;padding:8px 18px;margin-bottom:4vh}
+body.portrait #s7 h2{font-size:62px;letter-spacing:.08em}
+body.portrait #s7 .rule{width:220px;margin:2.5vh auto}
+body.portrait #s7 p{font-size:28px;letter-spacing:.12em}
+body.portrait #s7 .tags{flex-wrap:wrap;justify-content:center;gap:10px;margin-top:3vh;padding:0 5vw}
+body.portrait #s7 .tags span{font-size:23px;padding:8px 14px}
+body.portrait .cap{font-size:22px;bottom:14vh}
+</style>
+</head>
+<body>
+<div id="spacer"></div>
+<div id="stage">
+  <section class="scene" id="s1">
+    <img class="origin" src="assets/banner2.jpg" alt="">
+    <div class="scrim"></div>
+    <div class="brandbar"><img src="assets/logo.png" alt=""><i class="bar"></i><span>侨新堂健康产业</span></div>
+    <div class="headline"><div class="kicker">XINHUI · CHENPI</div><h1>遵古传承<br><em>道地正宗</em></h1></div>
+    <div class="badges"><div class="badge">正宗</div><div class="badge">传承</div><div class="badge">工艺</div><div class="badge">陈年</div></div>
+    <div class="curtain l"></div><div class="curtain r"></div>
+  </section>
+  <section class="scene" id="s2">
+    <div class="bg" style="background-image:url(assets/bg-one.jpg)"></div>
+    <div class="title"><h2>侨新堂 · 四大根基</h2><p>AUTHENTIC · HERITAGE · CRAFT · AGE</p></div>
+    <div class="grid">
+      <div class="cell"><img src="assets/p1.jpg" alt=""><div class="shade"></div><div class="num">01</div><div class="txt"><b>正宗</b><span>核心原产，正宗道地</span></div></div>
+      <div class="cell"><img src="assets/p3.jpg" alt=""><div class="shade"></div><div class="num">02</div><div class="txt"><b>传承</b><span>非物质文化遗产</span></div></div>
+      <div class="cell"><img src="assets/p5.jpg" alt=""><div class="shade"></div><div class="num">03</div><div class="txt"><b>工艺</b><span>匠心守艺，自然成香</span></div></div>
+      <div class="cell"><img src="assets/p7.jpg" alt=""><div class="shade"></div><div class="num">04</div><div class="txt"><b>陈年</b><span>岁月沉香，陈皮知味</span></div></div>
+    </div>
+  </section>
+  <section class="scene" id="s3">
+    <div class="bg" style="background-image:url(assets/bg-use.jpg);opacity:.85"></div>
+    <div class="med"><img src="assets/p7.jpg" alt=""></div>
+    <div class="cup"><img src="assets/p5.jpg" alt=""></div>
+    <div class="copy"><div class="seal">陈皮妙用集</div><h2>不只是味道<br><em>更是生活的巧思</em></h2><p>三瓣开皮，油胞清晰<br>一壶沸水，透亮琥珀</p></div>
+  </section>
+  <section class="scene" id="s4">
+    <div class="redbg" style="background-image:url(assets/banner1.jpg)"></div>
+    <div class="top"><h2>陈皮产品系列</h2><div class="yr"><span id="yrNum">2002</span><small>一年一年 · 陈化入罐</small></div></div>
+    <div class="rail" id="rail">
+      <div class="card"><img src="assets/prod1.jpg" alt=""></div>
+      <div class="card"><img src="assets/prod2.jpg" alt=""></div>
+      <div class="card"><img src="assets/prod3.jpg" alt=""></div>
+      <div class="card"><img src="assets/prod4.jpg" alt=""></div>
+      <div class="card"><img src="assets/prod5.jpg" alt=""></div>
+    </div>
+    <div class="line" id="railLine"></div>
+  </section>
+  <section class="scene" id="s5">
+    <div class="title"><h2>陈皮 + 产品系列</h2><span>NEW WAYS TO ENJOY</span></div>
+    <div class="cards">
+      <div class="c"><img src="assets/pack1.jpg" alt=""><div class="lab">侨新堂陈皮三宝</div></div>
+      <div class="c"><img src="assets/pack2.jpg" alt=""><div class="lab">侨新堂陈皮三宝扎</div></div>
+      <div class="c"><img src="assets/pack3.jpg" alt=""><div class="lab">侨新堂陈皮花茶</div></div>
+    </div>
+  </section>
+  <section class="scene" id="s6">
+    <div class="bg" style="background-image:url(assets/hero_peel.jpg)"></div>
+    <div class="title"><h2>企业风采</h2><p>以品质为根，以传承为脉</p></div>
+    <div class="rows">
+      <div class="v"><div class="n">01</div><h3>品质至上 客户为本</h3><p>匠心传承，创新驱动，品质至上</p></div>
+      <div class="v"><div class="n">02</div><h3>匠心传承 创新研发</h3><p>产学研一体，让传统更科学</p></div>
+      <div class="v"><div class="n">03</div><h3>塑造品牌 传递价值</h3><p>以故事承载品牌初心</p></div>
+      <div class="v"><div class="n">04</div><h3>公益于心 奉献于行</h3><p>取之于社会，回馈于社会</p></div>
+    </div>
+  </section>
+  <section class="scene" id="s7">
+    <div class="bg" style="background-image:url(assets/banner1.jpg)"></div>
+    <div class="wrap">
+      <img class="logo" src="assets/logo.png" alt="">
+      <h2>侨新堂</h2>
+      <div class="rule"></div>
+      <p>遵古传承 · 道地正宗</p>
+      <div class="tags"><span>正宗</span><span>传承</span><span>工艺</span><span>陈年</span></div>
+    </div>
+  </section>
+  <div class="cap" id="cap"></div>
+</div>
+<script>
+const SPAN=6;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const seg=(s,a,b)=>clamp((s-a)/(b-a));
+const ease=t=>t*t*(3-2*t);
+const $=id=>document.getElementById(id);
+const P=()=>document.body.classList.contains('portrait');
+let S=0;
+const RANGE=[[0,0.13],[0.13,0.33],[0.33,0.51],[0.51,0.69],[0.69,0.81],[0.81,0.925],[0.925,1.001]];
+const loc=(i)=>clamp((S-RANGE[i][0])/(RANGE[i][1]-RANGE[i][0]));
+function applyV(){
+  for(let i=0;i<7;i++){
+    const [a,b]=RANGE[i];
+    const fade=0.012;
+    const inn=seg(S,a,a+fade), out=i===6?0:seg(S,b-fade,b);
+    const op=inn*(1-out);
+    const el=$('s'+(i+1));
+    el.style.opacity=op;
+    el.style.visibility=op>0.004?'visible':'hidden';
+    el.style.transform=`scale(${lerp(1.025,1,ease(inn))})`;
+  }
+}
+function render(s){
+  S=clamp(s);
+  const p=P();
+  applyV();
+  // S1 (0 .. 0.13)
+  {
+    const u=loc(0), e=ease(seg(u,0,0.72));
+    $('s1').querySelector('.origin').style.transform=`scale(${lerp(1.08,1,e)}) translateY(${lerp(2,-2,e)}%)`;
+    $('s1').querySelector('.headline').style.opacity=seg(u,0.04,0.3);
+    $('s1').querySelector('.headline').style.transform=`translateY(${lerp(40,0,ease(seg(u,0.04,0.34)))}px)`;
+    document.querySelectorAll('#s1 .badge').forEach((b,i)=>{
+      const t=ease(seg(u,0.22+i*0.11,0.38+i*0.11));
+      b.style.opacity=t; b.style.transform=`translateY(${lerp(26,0,t)}px)`;
+    });
+    const c=ease(seg(u,0,0.18));
+    $('s1').querySelector('.curtain.l').style.transform=`translateX(${-100*c}%)`;
+    $('s1').querySelector('.curtain.r').style.transform=`translateX(${100*c}%)`;
+  }
+  // S2 (0.13 .. 0.33)
+  {
+    const u=loc(1);
+    $('s2').querySelector('.bg').style.transform=`scale(${lerp(1.06,1,ease(u))})`;
+    document.querySelectorAll('#s2 .cell').forEach((c,i)=>{
+      const t=ease(seg(u,0.06+i*0.09,0.24+i*0.09));
+      c.style.opacity=t;
+      c.style.transform=`translateY(${lerp(72,0,t)}px) translateX(${lerp(i%2?-24:24,0,t)}px)`;
+    });
+  }
+  // S3 (0.33 .. 0.51)
+  {
+    const u=loc(2), e=ease(seg(u,0,0.45));
+    $('s3').querySelector('.med').style.transform=`translateY(${lerp(60,0,e)}px) scale(${lerp(.88,1,e)}) rotate(${lerp(-8,0,e)}deg)`;
+    $('s3').querySelector('.cup').style.transform=`translateY(${lerp(80,0,ease(seg(u,0.18,0.6)))}px) scale(${lerp(.82,1,e)})`;
+    $('s3').querySelector('.copy').style.opacity=ease(seg(u,0.12,0.34));
+    $('s3').querySelector('.copy').style.transform=`translateX(${lerp(50,0,ease(seg(u,0.12,0.34)))}px)`;
+  }
+  // S4 (0.51 .. 0.69)
+  {
+    const u=ease(loc(3));
+    const yrs=[2002,2007,2014,2017,2018];
+    $('yrNum').textContent=yrs[Math.min(4,Math.floor(u*4.999))];
+    $('rail').style.transform=`translateX(${lerp(2,p?0:-18,u)}vw)`;
+    document.querySelectorAll('#s4 .dot').forEach(d=>d.remove());
+    const dots=Math.round(u*4);
+    for(let i=0;i<=dots;i++){
+      const d=document.createElement('div'); d.className='dot';
+      d.style.left=(i*23)+'%'; $('railLine').appendChild(d);
+    }
+  }
+  // S5 (0.69 .. 0.81)
+  {
+    const u=loc(4);
+    document.querySelectorAll('#s5 .c').forEach((c,i)=>{
+      const t=ease(seg(u,0.05+i*0.12,0.32+i*0.12));
+      c.style.opacity=t;
+      c.style.transform=`translateY(${lerp(84,0,t)}px) rotate(${lerp(i===0?-4:i===2?4:0,0,t)}deg)`;
+    });
+  }
+  // S6 (0.81 .. 0.925)
+  {
+    const u=loc(5);
+    document.querySelectorAll('#s6 .v').forEach((c,i)=>{
+      const t=ease(seg(u,0.04+i*0.10,0.30+i*0.10));
+      c.style.opacity=t;
+      c.style.transform=`translateX(${lerp(i%2?-60:60,0,t)}px)`;
+    });
+  }
+  // S7 (0.925 .. 1.0)
+  {
+    const u=ease(seg(loc(6),0,0.55));
+    $('s7').querySelector('.wrap').style.opacity=u;
+    $('s7').querySelector('.wrap').style.transform=`scale(${lerp(0.92,1,u)}) translateY(${lerp(28,0,u)}px)`;
+  }
+}
+function fit(){
+  const p=innerWidth/innerHeight<0.9;
+  document.body.classList.toggle('portrait',p);
+  render(S);
+}
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  render(max>0?scrollY/max:0);
+}
+window.__renderAtS=render;
+addEventListener('resize',fit);addEventListener('scroll',onScroll,{passive:true});
+fit();onScroll();
+</script>
+</body>
+</html>

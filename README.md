@@ -22,8 +22,8 @@
 
 ## 是什么与能力
 
-- **内置滚动网页模板与引擎，支持一条龙交付**：已整合 `cinematic-scroll`（MotionSites）的 10 套电影感滚动设计 prompt、`craft.md`/`media.md` 指南与 `scrub.js` 影片逐帧引擎。没有现成网页时，直接按模板搭建滚动网页（支持纯代码 Canvas/three.js 动效，或首尾帧无缝影片 + 产品抠图代码动效），再出片。
-- **也支持纯「网页转视频」模式**：若用户已提供做好的滚动网页，则不改动其动效逻辑，只做窄屏与拍摄适配后输出带配音字幕的 MP4 广告片。
+- **从已有网页出发，动效重制新网页再出片（默认流程）**：给定品牌官网/商品页 URL 时，先抓取原站真实主色、logo、文案与图片素材，再用内置 `cinematic-scroll`（MotionSites）10 套滚动设计模板与 `scrub.js` 引擎重制一个「同品牌、强动效」的新 `index.html`，最后出片。绝不凭空编造品牌、配色与卖点。
+- **也支持纯「网页转视频」模式**：用户明确要求不改原网页动效时，只做窄屏与拍摄适配后输出带配音字幕的 MP4 广告片。
 - **离线逐帧精确渲染，不是实时录屏**：注入虚拟时钟接管 `requestAnimationFrame`、Web Animations 与 `performance.now`，按帧推进滚动进度 `s`，调用 CDP 截图管道喂给 ffmpeg。无掉帧、无拖影、音画零漂移。
 - **保留网页全部 DOM 与代码特效**：不像 ffmpeg 重剪 mp4 会丢掉 HTML 大字、引线标签与纯代码 Canvas 场景，本工具直接在浏览器里拍原页面。
 - **整篇连续配音**：使用免费的 `edge-tts` 将整篇口播稿一次性合成（语调连贯、自然换气），再按词级时间戳把画面切幕与滚动锚点卡进句间停顿，杜绝「一段一段念」。
@@ -47,7 +47,7 @@
 
 ## 快速开始
 
-- **一条龙做滚动广告**：直接告诉 Agent 产品与卖点（如「用陈皮产品做一个 9:16 滚动广告视频」），Agent 会按 `SKILL.md` 第 0 步选模板、建网页、配音并渲染。
+- **从已有网页出发做滚动广告（默认）**：直接给 Agent 一个品牌官网/商品页 URL（如 `https://qiaoxintang.com/`），Agent 会先抓原站主色、logo、真实文案与图片，再动效重制全新 `index.html`，配音渲染双画幅 MP4。
 - **已有滚动网页只转视频**：
   1. 在网页目录准备 `script.json`（口播稿、`s` 区间、`s_anchors` 等字段完整说明见 `SKILL.md` 与 `references/script-guide.md`）。
 2. 生成连续配音与时间轴：
@@ -72,22 +72,22 @@
 
 仓库自带一个完整可复跑的参考案例 `examples/aura-h1/`（虚构耳机产品「AURA H1」，50.2 秒、7 幕、16:9 与 9:16 双画幅），展示「产品全程在场 + 生图素材与代码动效分工 + 词级口播卡切幕」的做法，并已部署在线预览：
 
-- **在线预览滚动网页成品（GitHub Pages）**：<https://liangdabiao.github.io/scroll-ad-video/>（源文件即 `examples/aura-h1/index.html`，托管自 `gh-pages` 分支根目录；`chenpi/` 子目录为第二个案例）。
+- **在线预览滚动网页成品（GitHub Pages）**：<https://liangdabiao.github.io/scroll-ad-video/>（源文件即 `examples/aura-h1/index.html`，托管自 `gh-pages` 分支根目录；`qiaoxintang/` 子目录为第二个案例）。
 - **压缩参考成片**（CRF 27 压缩便于仓库分发）：
   - [16:9 横屏 1920×1080 MP4](examples/aura-h1/videos/aura-h1-ad-16x9.mp4)
   - [9:16 竖屏 1080×1920 MP4](examples/aura-h1/videos/aura-h1-ad-9x16.mp4)
 - **完整源文件**：网页 `index.html`、产品图与字体 `assets/`、`script.json`（含 `s_anchors` 与 `"t:秒数"` 锚点）、已生成的人声轨 `voice.m4a` / BGM `bgm.m4a` / `timeline.json`、抽帧截图与案例说明。
 - **拿来即用**：无需重新请求 TTS，直接执行 `examples/aura-h1/README.md` 里的渲染命令即可在本机重渲两版视频，或用 `script.json` 改口播重跑。
 
-### 案例二：新会陈皮广告（产品分层爆炸，43.1s，内置 Ember & Bun 模板实战）
+### 案例二：侨新堂官网动效重制（从已有网页出发，48.8s）
 
-位于 `examples/chenpi/`，基于真实素材（油胞微距、三瓣母图、实拍包装原字）并采用内置滚动设计模板 **Ember & Bun** 重做：深焙褐暖金暗调下，油胞圆章推进满屏后，陈皮按「油胞／外皮／内囊／三瓣相连」四层沿纵轴炸开并展开引线标注；随后圆形虹膜打开陈化仓（年数计数与标签点亮），横扫推开柑园花窗，最后合拢入茶席与真实包装定版。全部转场由 `s` 驱动的纯 DOM/CSS `clip-path` 与位移完成，零外部库、零新增生图。
+位于 `examples/qiaoxintang/`，起点是真实品牌官网 **https://qiaoxintang.com/**：先提取原站主色 `#C7000B`、logo、四大根基与产品系列文案、30 张真实图片，再重制为 7 幕动效滚动网页——首屏还原+红幕拉开、四格视差、圆形遮罩双图、红底年份红罐轨道与计数、陈皮+三卡扇形、企业风采 01–04 交错滑入、红金定版。全部素材来自原站、零新增生图；口播只用原站真实信息，字号按硬性下限放大（16:9 最小 34px、9:16 最小 23px CSS）。
 
-- **在线预览滚动网页成品（GitHub Pages）**：<https://liangdabiao.github.io/scroll-ad-video/chenpi/>
+- **在线预览滚动网页成品（GitHub Pages）**：<https://liangdabiao.github.io/scroll-ad-video/qiaoxintang/>
 - **压缩参考成片**：
-  - [16:9 横屏 1920×1080 MP4](examples/chenpi/videos/chenpi-ad-16x9.mp4)
-  - [9:16 竖屏 1080×1920 MP4](examples/chenpi/videos/chenpi-ad-9x16.mp4)
-- **详细说明与重渲命令**：见 [examples/chenpi/README.md](examples/chenpi/README.md)。
+  - [16:9 横屏 1920×1080 MP4](examples/qiaoxintang/videos/qiaoxintang-ad-16x9.mp4)
+  - [9:16 竖屏 1080×1920 MP4](examples/qiaoxintang/videos/qiaoxintang-ad-9x16.mp4)
+- **详细说明与重渲命令**：见 [examples/qiaoxintang/README.md](examples/qiaoxintang/README.md)。
 
 ## 目录结构
 
@@ -111,14 +111,14 @@ assets/
   LICENSE.mp4box.txt            mp4box.js 的 BSD-3-Clause 许可证
 examples/
   aura-h1/                      完整参考案例一：AURA H1 耳机广告（科技风，含网页、成片、人声轨与截图）
-  chenpi/                       完整参考案例二：新会陈皮广告（产品分层爆炸风，含网页、成片、人声轨与实拍原图）
+  qiaoxintang/                  完整参考案例二：侨新堂官网动效重制（含网页、成片、人声轨与原站真实素材）
 ```
 
 ### 在线预览网页成品（GitHub Pages）
 
 - AURA H1：<https://liangdabiao.github.io/scroll-ad-video/>
-- 新会陈皮：<https://liangdabiao.github.io/scroll-ad-video/chenpi/>
-（托管自 `gh-pages` 分支：根目录为 AURA H1，子目录 `chenpi/` 为新会陈皮。更新网页后可用临时 worktree 检出 `gh-pages` 复制对应案例的 `index.html` 与 `assets/` 再推送更新。）
+- 侨新堂：<https://liangdabiao.github.io/scroll-ad-video/qiaoxintang/>
+（托管自 `gh-pages` 分支：根目录为 AURA H1，子目录 `qiaoxintang/` 为侨新堂，`chenpi/` 保留为早期陈皮页面。更新网页后可用临时 worktree 检出 `gh-pages` 复制对应案例的 `index.html` 与 `assets/` 再推送更新。）
 
 ## 成本与合规
 

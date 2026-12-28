@@ -1,0 +1,80 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "+12%",
+  "start_pad": 0.5,
+  "tail_pad": 2.2,
+  "scroll_span_screens": 6,
+  "layouts": {
+    "16:9": {"hide": [], "css": ""},
+    "9:16": {"hide": [], "css": ""}
+  },
+  "scenes": [
+    {
+      "id": "origin",
+      "s_start": 0.0,
+      "s_end": 0.14,
+      "narration": "从一棵新会茶枝柑开始，侨新堂把道地，写进每一片陈皮。",
+      "waypoints": []
+    },
+    {
+      "id": "four",
+      "s_start": 0.14,
+      "s_end": 0.34,
+      "narration": "正宗，核心原产；传承，非物质文化遗产；工艺，匠心守艺，自然成香；陈年，岁月沉香，陈皮知味。",
+      "waypoints": []
+    },
+    {
+      "id": "craft",
+      "s_start": 0.34,
+      "s_end": 0.52,
+      "narration": "三瓣开皮，油胞清晰；一壶沸水，泡出透亮琥珀。不只是味道，更是生活的巧思。",
+      "waypoints": []
+    },
+    {
+      "id": "years",
+      "s_start": 0.52,
+      "s_end": 0.70,
+      "narration": "从二零零二年，到二零一八年，一年一年陈化，都妥帖封进这一只红罐里。",
+      "waypoints": []
+    },
+    {
+      "id": "series",
+      "s_start": 0.70,
+      "s_end": 0.82,
+      "narration": "陈皮三宝、陈皮三宝扎、陈皮花茶，让老味道，有了新的吃法。",
+      "waypoints": []
+    },
+    {
+      "id": "value",
+      "s_start": 0.82,
+      "s_end": 0.93,
+      "narration": "品质至上，匠心传承；塑造品牌，公益于心。以故事承载品牌初心，用声音传递长期价值。",
+      "waypoints": []
+    },
+    {
+      "id": "final",
+      "s_start": 0.93,
+      "s_end": 1.0,
+      "narration": "侨新堂，遵古传承，道地正宗。",
+      "hold_after": 2.2,
+      "waypoints": []
+    }
+  ],
+  "s_anchors": [
+    [0.0, "start"],
+    [0.03, "origin.speech_start", 1.8],
+    [0.13, "four.speech_start", -0.2],
+    [0.19, "four.speech_start", 2.5],
+    [0.33, "craft.speech_start", -0.2],
+    [0.39, "craft.speech_start", 2.5],
+    [0.51, "years.speech_start", -0.2],
+    [0.57, "years.speech_start", 2.6],
+    [0.69, "series.speech_start", -0.2],
+    [0.75, "series.speech_start", 2.2],
+    [0.81, "value.speech_start", -0.2],
+    [0.86, "value.speech_start", 2.5],
+    [0.925, "final.speech_start", 0.2],
+    [0.965, "final.speech_start", 2.8],
+    [1.0, "end", -2.2]
+  ]
+}
