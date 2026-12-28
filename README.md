@@ -51,7 +51,9 @@
    ```
 4. 每次运行会在 `<输出名>_qc/` 自动导出片头、各幕中点、片尾截图供验收。
 
-## 内置参考案例：AURA H1 耳机广告
+## 内置参考案例（两个完整可复跑案例）
+
+### 案例一：AURA H1 耳机广告（科技数码风，50.2s）
 
 **本 skill 的完整交付物包含两部分**：
 1. 带配音字幕的 **MP4 广告成片**（16:9 / 9:16）；
@@ -59,12 +61,22 @@
 
 仓库自带一个完整可复跑的参考案例 `examples/aura-h1/`（虚构耳机产品「AURA H1」，50.2 秒、7 幕、16:9 与 9:16 双画幅），展示「产品全程在场 + 生图素材与代码动效分工 + 词级口播卡切幕」的做法，并已部署在线预览：
 
-- **在线预览滚动网页成品（GitHub Pages）**：<https://liangdabiao.github.io/scroll-ad-video/>（源文件即 `examples/aura-h1/index.html`，托管自 `gh-pages` 分支根目录；网页更新后在仓库根目录运行 `git subtree split --prefix=examples/aura-h1 -b gh-pages-publish && git push -f origin gh-pages-publish:gh-pages && git branch -D gh-pages-publish` 即可同步上线）。
+- **在线预览滚动网页成品（GitHub Pages）**：<https://liangdabiao.github.io/scroll-ad-video/>（源文件即 `examples/aura-h1/index.html`，托管自 `gh-pages` 分支根目录；`chenpi/` 子目录为第二个案例）。
 - **压缩参考成片**（CRF 27 压缩便于仓库分发）：
   - [16:9 横屏 1920×1080 MP4](examples/aura-h1/videos/aura-h1-ad-16x9.mp4)
   - [9:16 竖屏 1080×1920 MP4](examples/aura-h1/videos/aura-h1-ad-9x16.mp4)
 - **完整源文件**：网页 `index.html`、产品图与字体 `assets/`、`script.json`（含 `s_anchors` 与 `"t:秒数"` 锚点）、已生成的人声轨 `voice.m4a` / BGM `bgm.m4a` / `timeline.json`、抽帧截图与案例说明。
 - **拿来即用**：无需重新请求 TTS，直接执行 `examples/aura-h1/README.md` 里的渲染命令即可在本机重渲两版视频，或用 `script.json` 改口播重跑。
+
+### 案例二：新会陈皮广告（东方风物/茶饮风，55.3s，基于用户 3 张实拍图）
+
+位于 `examples/chenpi/`，演示食品/茶饮/农特产类产品的做法：宋体大标题与朱砂印章、原包装书法字原像素保留融合、外皮/内囊 i2i 三瓣母图、油胞微距推镜与琥珀茶汤蒸汽场景、关键词口播反推点亮。
+
+- **在线预览滚动网页成品（GitHub Pages）**：<https://liangdabiao.github.io/scroll-ad-video/chenpi/>
+- **压缩参考成片**：
+  - [16:9 横屏 1920×1080 MP4](examples/chenpi/videos/chenpi-ad-16x9.mp4)
+  - [9:16 竖屏 1080×1920 MP4](examples/chenpi/videos/chenpi-ad-9x16.mp4)
+- **详细说明与重渲命令**：见 [examples/chenpi/README.md](examples/chenpi/README.md)。
 
 ## 目录结构
 
@@ -82,8 +94,15 @@ assets/vendor/
   mp4box.all.min.js             内置 mp4box.js 0.5.2（避免页面运行时从 CDN 拉取失败）
   LICENSE.mp4box.txt            mp4box.js 的 BSD-3-Clause 许可证
 examples/
-  aura-h1/                      完整参考案例：AURA H1 耳机广告（网页、素材、脚本、人声轨、压缩成片、截图）
+  aura-h1/                      完整参考案例一：AURA H1 耳机广告（科技风，含网页、成片、人声轨与截图）
+  chenpi/                       完整参考案例二：新会陈皮广告（东方茶饮风，含网页、成片、人声轨与实拍原图）
 ```
+
+### 在线预览网页成品（GitHub Pages）
+
+- AURA H1：<https://liangdabiao.github.io/scroll-ad-video/>
+- 新会陈皮：<https://liangdabiao.github.io/scroll-ad-video/chenpi/>
+（托管自 `gh-pages` 分支：根目录为 AURA H1，子目录 `chenpi/` 为新会陈皮。更新网页后可用临时 worktree 检出 `gh-pages` 复制对应案例的 `index.html` 与 `assets/` 再推送更新。）
 
 ## 成本与合规
 

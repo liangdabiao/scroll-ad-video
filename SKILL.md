@@ -26,9 +26,11 @@ description: 滚动效广告视频——把做好的滚动叙事网页（cinemat
 
 ## 标准流程
 
-> **完整参考案例**：`examples/aura-h1/`（AURA H1 降噪耳机，50.2s，16:9 与 9:16 成片均在仓库内，附压缩参考视频、`script.json`、完整网页、产品素材、人声轨与时间轴）。
-> 做「产品广告」前建议先读 `examples/aura-h1/README.md` 与它的 `script.json` / `index.html`，复用它的分镜节奏、`s_anchors`（含 `"t:秒数"`）与顺序切幕方式。
-> 注意：本 skill 本身只负责把现成网页拍成视频；`examples/aura-h1` 展示的是「上游网页 + 本 skill 成片」的完整结果与排版规范，而不是让你重写用户已有网页。
+> **完整参考案例（两个不同风格与素材路径，均含网页成品与压缩成片）**：
+> - `examples/aura-h1/`：科技数码（AURA H1 降噪耳机，50.2s）。在线网页：https://liangdabiao.github.io/scroll-ad-video/ 。展示抠图产品跨幕复用、爆炸图引线、多配色交叉淡化、`s_anchors` 含 `"t:秒数"` 与 `sToTime/sAtTime` 反推。
+> - `examples/chenpi/`：东方风物/食品茶饮（新会陈皮，55.3s，基于用户 3 张实拍图制作）。在线网页：https://liangdabiao.github.io/scroll-ad-video/chenpi/ 。展示实拍包装原字保留（径向遮罩融底）+ i2i 透明底单瓣母图、中文字体 `text=` 子集化（约 78KB）、`__SUBS` 分句时间戳反推关键词 `kwTime()` 点亮卡片、宋体衬线标题风。
+> 做产品广告前先看对应品类的案例 README、`script.json` 与 `index.html` 复用结构。
+> 注意：本 skill 本身只负责把现成网页拍成视频；两个案例展示的是「上游网页 + 本 skill 成片」的完整结果与排版规范，而不是让你重写用户已有网页。若网页在配合口播时做了优化，**必须把最终优化后的网页目录（含 `index.html` 与本地素材）作为成品交付给用户**（并建议/协助部署到 GitHub Pages 等静态托管便于在线分享）。
 
 ### 1. 摸清网页的滚动时间轴
 读网页代码，确认：

@@ -1,0 +1,74 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "+12%",
+  "start_pad": 0.45,
+  "tail_pad": 2.0,
+  "scroll_span_screens": 8,
+  "layouts": {
+    "16:9": { "hide": [], "css": "" },
+    "9:16": { "hide": [], "css": "" }
+  },
+  "scenes": [
+    {
+      "id": "hero",
+      "s_start": 0.0,
+      "s_end": 0.125,
+      "narration": "岭南道地风物，一片陈皮见功夫。新会茶枝柑皮，经三瓣开皮与时光陈化，酿成满室醇香，",
+      "waypoints": []
+    },
+    {
+      "id": "terroir",
+      "s_start": 0.125,
+      "s_end": 0.265,
+      "narration": "地处西江与潭江交汇的冲积平原，温润季风滋养茶枝柑，孕育出饱满而富有层次的天然柑香，"
+    },
+    {
+      "id": "craft",
+      "s_start": 0.265,
+      "s_end": 0.415,
+      "narration": "讲究正三刀开皮，三瓣相连、皮身舒展，经阳光生晒留住本色，让油胞与内囊完整保存，"
+    },
+    {
+      "id": "oilcell",
+      "s_start": 0.415,
+      "s_end": 0.555,
+      "narration": "细看外皮，密集的油胞颗粒清晰可见，这些金黄油室封存了挥发油与芳香物质，是陈香的源头，"
+    },
+    {
+      "id": "tea",
+      "s_start": 0.555,
+      "s_end": 0.695,
+      "narration": "沸水注入，汤色渐呈金黄透亮，陈香随热气升腾，入口醇厚甘润，余韵绵长，"
+    },
+    {
+      "id": "brew",
+      "s_start": 0.695,
+      "s_end": 0.835,
+      "narration": "日常可焖泡，也可文火慢煮，或是入汤入膳，一片陈皮，把清雅柑香融进四季滋味，"
+    },
+    {
+      "id": "gift",
+      "s_start": 0.835,
+      "s_end": 1.0,
+      "narration": "密封防潮、阴凉避光，让岁月慢慢沉淀香气。新会陈皮，敬呈懂生活的你。",
+      "hold_after": 2.0
+    }
+  ],
+  "s_anchors": [
+    [0.0, "start"],
+    [0.018, "hero.speech_start", -0.25],
+    [0.115, "hero.speech_end", -0.3],
+    [0.125, "terroir.speech_start", -0.12],
+    [0.255, "terroir.speech_end", -0.3],
+    [0.265, "craft.speech_start", -0.12],
+    [0.405, "craft.speech_end", -0.3],
+    [0.415, "oilcell.speech_start", -0.12],
+    [0.545, "oilcell.speech_end", -0.3],
+    [0.555, "tea.speech_start", -0.12],
+    [0.685, "tea.speech_end", -0.3],
+    [0.695, "brew.speech_start", -0.12],
+    [0.825, "brew.speech_end", -0.3],
+    [0.835, "gift.speech_start", -0.12],
+    [1.0, "end", -2.0]
+  ]
+}
