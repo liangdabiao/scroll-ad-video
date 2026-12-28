@@ -1,6 +1,6 @@
 ---
 name: scroll-ad-video
-description: 滚动效广告视频——把做好的滚动叙事网页（cinematic scroll / scrollytelling 网站）加上 edge-tts 配音、字幕和轻背景音乐，离线逐帧渲染成 16:9 横屏或 9:16 竖屏产品广告短视频 MP4。当用户要把滚动网页/滚动特效网站转成广告片、宣传片、配音短视频、产品讲解视频，或提到「滚动效广告视频」时使用。
+description: 滚动效广告视频（内置 cinematic-scroll 网页模板与滚动引擎）——可先用内置 10 套 MotionSites 滚动设计模板 + scrub.js 引擎制作电影感滚动叙事网页，再加 edge-tts 连续配音、字幕和轻背景音乐，离线逐帧渲染成 16:9 横屏或 9:16 竖屏产品广告短视频 MP4；也支持直接把现成滚动网页转成广告片。当用户要做滚动叙事网页/产品滚动广告、滚动网页转宣传片、配音短视频，或提到「滚动效广告视频」时使用。
 ---
 
 # 滚动效广告视频
@@ -15,9 +15,13 @@ description: 滚动效广告视频——把做好的滚动叙事网页（cinemat
 - `scripts/` 目录内依赖 `playwright-core`（首次克隆后 `cd scripts && npm install`；`node_modules` 不入 Git 仓库）。无需下载 Playwright 浏览器，脚本自动找本机 Chrome。
 - 若目标网页自身从 unpkg/jsDelivr 拉取 Lenis 等脚本，出片时需保证网络能访问这些 CDN（mp4box 已由本 skill 本地接管，不走外网）。
 
-## 核心边界（必须遵守）
-- **本 skill 零素材生成**：绝不调用任何生图或生视频模型，也不新建/重写网页动效来冒充原网页。素材与动效全部来自上游已经做好的滚动网页（纯代码场景、three.js、canvas、或 `scrub.js` 滚动逐帧影片皆可）；本 skill 只做「读网页滚动机制 → 写连贯口播 → 按配音排滚动 `s` → 逐帧拍网页 → 加字幕/轻 BGM 混流」。
-- 若用户还没有网页，先交由上游网页 skill（如 `cinematic-scroll-websites`）把网页做好，再回到本 skill 出片。
+## 两种工作模式（先判断走哪条路）
+- **模式 A：一条龙「做网页 → 出片」（默认）**。用户只给了产品/品牌/实拍图/商品链接，或明确要「做一个滚动广告」。由本 skill 内部完成全部两步：
+  1. **建滚动网页**：选内置模板（10 套 MotionSites 设计 prompt + `assets/scrub.js` 引擎，用法见下文「第 0 步」），可用生图/生视频工具制作产品素材与首尾帧影片，也可做纯代码动效。广告片导向下优先「产品全程在场、动效服务卖点」。
+  2. **拍成广告视频**：读网页滚动机制 → 写连贯口播 → 按配音排滚动 `s` → 逐帧拍网页 → 加字幕/轻 BGM 混流。拍摄时可做窄屏排版、`window.__film` 暴露、`overflow-x: clip` 等优化，**最终优化后的网页源文件必须与 MP4 一起交付**。
+- **模式 B：只拍现成网页**。用户已经给了做好的滚动网页（`index.html` 目录或线上 URL）并只要视频：**不改写原网页动效逻辑、不冒充原网页**，只做拍摄所需的适配（暴露 `window.__film`、窄屏 CSS、`layouts[画幅].hide` 隐藏网页专属 UI），然后直接走第 1–5 步出片。
+
+> 本 skill 已整合原 `cinematic-scroll-websites`（Motionsites-AI/cinematic-scroll，MIT 许可证，见 `LICENSE-cinematic-scroll.txt`）的 10 套设计 prompt、`references/craft.md`、`references/media.md` 与 `assets/scrub.js`，**不再需要单独安装上游 skill**。
 
 ## 输入
 - 一个可运行的滚动网站目录（含 `index.html`，媒体在本地或 http 可访问；本地 file:// 不行，脚本会自己起 http 服务），或一个已部署的 http(s) 网页地址。
@@ -30,7 +34,37 @@ description: 滚动效广告视频——把做好的滚动叙事网页（cinemat
 > - `examples/aura-h1/`：科技数码（AURA H1 降噪耳机，50.2s）。在线网页：https://liangdabiao.github.io/scroll-ad-video/ 。展示抠图产品跨幕复用、爆炸图引线、多配色交叉淡化、`s_anchors` 含 `"t:秒数"` 与 `sToTime/sAtTime` 反推。
 > - `examples/chenpi/`：东方风物/食品茶饮（新会陈皮，55.3s，基于用户 3 张实拍图制作）。在线网页：https://liangdabiao.github.io/scroll-ad-video/chenpi/ 。展示实拍包装原字保留（径向遮罩融底）+ i2i 透明底单瓣母图、中文字体 `text=` 子集化（约 78KB）、`__SUBS` 分句时间戳反推关键词 `kwTime()` 点亮卡片、宋体衬线标题风。
 > 做产品广告前先看对应品类的案例 README、`script.json` 与 `index.html` 复用结构。
-> 注意：本 skill 本身只负责把现成网页拍成视频；两个案例展示的是「上游网页 + 本 skill 成片」的完整结果与排版规范，而不是让你重写用户已有网页。若网页在配合口播时做了优化，**必须把最终优化后的网页目录（含 `index.html` 与本地素材）作为成品交付给用户**（并建议/协助部署到 GitHub Pages 等静态托管便于在线分享）。
+> 参考案例固定保留 `aura-h1`、`chenpi` 两个即可；之后做的新产品案例不要默认拷入 `examples/`（除非用户明确要求），避免仓库膨胀。
+> 注意：两个案例展示的是「上游网页 + 成片」的完整结果与排版规范。模式 B（用户给了现成网页）不要重写其动效；模式 A 的网页由你按第 0 步搭建。无论哪种模式，只要网页在配合口播时做了优化，**都必须把最终优化后的网页目录（含 `index.html` 与本地素材）作为成品交付给用户**。
+
+### 第 0 步：建滚动网页（仅模式 A 需要；模式 B 跳到第 1 步）
+
+1. **读需求**：产品是什么、核心卖点、结尾行动指令（CTA）、目标画幅（16:9 / 9:16）。优先复用用户提供的实拍图或商品官方图。
+2. **选一套最贴产品形态的滚动模板**（先一句话告诉用户选了哪套、为什么），**完整读对应的 `references/prompts/*.md`**，它是版式、尺寸、配色与滚动节奏的规格书：
+
+   | 模板（prompt 路径 `references/prompts/…`） | 滚动时画面发生什么 | 适合什么产品 | 素材形态 |
+   |---|---|---|---|
+   | Emberbun 分层拆解 `burger-stack.md` | 堆叠主体浮起拆成带标注的层，合拢后归入全系产品 | 多层结构、食品配料、由部件组成的产品 | 分层图或分段影片 |
+   | Ambrel 光丝流形 `energy-fibres.md` | 光丝随场景变换形态，最后收束成数据面板 | 软件、能源、金融、数据、抽象科技 | **纯代码，无需影片** |
+   | Coffee Spiral 镜头俯冲 `coffee-spiral-scroll.md` | 镜头钻进旋转的产品肌理内部，再拉出到产品阵列 | 饮品、美妆、液体、强肌理质感 | 首尾帧影片 |
+   | Stone Mill Matcha 工序叙事 `stone-mill-matcha.md` | 一页一道制作工序，最后落进商店 | 工艺、手作、餐饮、制作过程 | 工序影片/场景图 |
+   | Knitwear 物穿其境 `knitwear.md` | 一个物件穿行于一个「原来就是产品本身」的世界里 | 时尚、家居、玩具、旅行、品牌故事 | 首尾帧影片 |
+   | Stride 3D 单品巡礼 `protein-bars.md` | 一个 3D 产品旋转、沿页面行进，最后落进购买区 | 包装消费品、多规格/多配色产品 | 3D/序列影片或代码 |
+   | Haulpoint 流程演示 `freight-services-hero.md` | 一件事从头做到尾，随后服务项目依次滑过 | 服务、物流、维修、B2B 流程 | 首尾帧影片 |
+   | Novu 环绕主角 `fox-couture.md` | 镜头围绕一个角色/单品环绕并拉远 | 时尚、IP 角色、单一核心大单品 | 环绕影片/多角度 |
+   | Mossline 飞越场景 `moss-island.md` | 镜头飞入一片景观，降落在信息所在处 | 自然、文旅、地产、户外、香氛 | 首尾帧影片 |
+   | Renaissance Film 画中拉远 `renaissance-film.md` | 一次连续拉远：每幅画面都在更大的画面里 | 文化、工作室、展览、老字号/品牌历史（如陈皮年份叙事） | 嵌套画幅影片 |
+
+3. **控制成本与工期（重要）**：
+   - 影片类模板按 `references/media.md` 做「每场交界 1 张母图（4–5 张 still）→ 相邻 still 之间 i2v 首尾帧生成 4–6s 无缝片段」，成本与时间较高；赶时间或测试阶段优先选 **纯代码模板（如 Ambrel）** 或「**抠图产品/场景图 + 代码运镜/拆解/旋转 + 局部生视频**」的轻量混合路线（保留模板的分镜节奏与版式，不强求整段 scrub 影片）。
+   - 用 `scrub.js` 做影片滚动时，把 `<skill>/assets/scrub.js` 复制进网站目录（如 `assets/scrub.js`），**不要用 `<video>.currentTime` 硬拉**（会卡）。mp4box 在出片时由渲染脚本自动接管为本地文件，建站自测时可联网加载或手动指定本地路径。
+4. **写代码前必读 `references/craft.md`**：一个主循环驱动全页、文字窗口绑同一个滚动进度、sticky 舞台 + 每幕约 1.2–1.8 屏滚动距离、文字绝不压主体、末幕落行动指令。
+5. **建站时就为「拍片 + 手机竖屏」留好接口**（少返工的关键）：
+   - 把 `createFilm(...)` 实例挂到 `window.__film`（渲染脚本会等 `__film.ready === true` 才开拍，绝不拿静态海报冒充影片）。
+   - 单一大舞台影片：让 `film.draw(t)` 的 `t` 跟随滚动进度；页面暴露清晰的 `s`（`scrollY / (N * innerHeight)` 或 `scrollY / maxScroll`，记录 `N` 供 `script.json` 的 `scroll_span_screens` 使用）。若代码里有 `s += (goal - s) * …` 平滑追赶，渲染器会推进虚拟时钟收敛，但尽量让窗口中点处画面稳定停留（平坦段）。
+   - 模板自带的顶部假导航、购物车按钮、「scroll to explore」提示、Next/Prev 按钮等**网页专属 UI 尽量做精简**，或在出片时写进 `script.json` 的 `layouts[画幅].hide` 隐藏；文案里绝不出现「向下滚动探索」。
+   - **9:16 竖屏**：`scrub.js` 配好 `focus: t => …` 保证主体不被裁掉；大字与标签在窄屏下不溢出、不压字幕安全区（竖屏 CSS 视口 540×960 下，主要内容底边保持在 y≈780 以上）。
+   - 页面通过本地 HTTP 打开预览，无控制台报错、无外部 CDN 字体/脚本阻断（中文字体建议子集化本地 `woff2`）。
 
 ### 1. 摸清网页的滚动时间轴
 读网页代码，确认：

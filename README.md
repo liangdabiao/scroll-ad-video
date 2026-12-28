@@ -16,7 +16,8 @@
 
 ## 是什么与能力
 
-- **只做网页转视频，零素材生成**：本工具从不调用任何生图或生视频模型，也不修改网页的动效逻辑。输入一个现成的滚动网页（纯代码 Canvas/WebGL/three.js 动效，或滚动逐帧擦片影片），输出带配音字幕的 MP4 广告片。
+- **内置滚动网页模板与引擎，支持一条龙交付**：已整合 `cinematic-scroll`（MotionSites）的 10 套电影感滚动设计 prompt、`craft.md`/`media.md` 指南与 `scrub.js` 影片逐帧引擎。没有现成网页时，直接按模板搭建滚动网页（支持纯代码 Canvas/three.js 动效，或首尾帧无缝影片 + 产品抠图代码动效），再出片。
+- **也支持纯「网页转视频」模式**：若用户已提供做好的滚动网页，则不改动其动效逻辑，只做窄屏与拍摄适配后输出带配音字幕的 MP4 广告片。
 - **离线逐帧精确渲染，不是实时录屏**：注入虚拟时钟接管 `requestAnimationFrame`、Web Animations 与 `performance.now`，按帧推进滚动进度 `s`，调用 CDP 截图管道喂给 ffmpeg。无掉帧、无拖影、音画零漂移。
 - **保留网页全部 DOM 与代码特效**：不像 ffmpeg 重剪 mp4 会丢掉 HTML 大字、引线标签与纯代码 Canvas 场景，本工具直接在浏览器里拍原页面。
 - **整篇连续配音**：使用免费的 `edge-tts` 将整篇口播稿一次性合成（语调连贯、自然换气），再按词级时间戳把画面切幕与滚动锚点卡进句间停顿，杜绝「一段一段念」。
@@ -40,7 +41,9 @@
 
 ## 快速开始
 
-1. 在网页目录准备 `script.json`（口播稿、`s` 区间、`s_anchors` 等字段完整说明见 `SKILL.md` 与 `references/script-guide.md`）。
+- **一条龙做滚动广告**：直接告诉 Agent 产品与卖点（如「用陈皮产品做一个 9:16 滚动广告视频」），Agent 会按 `SKILL.md` 第 0 步选模板、建网页、配音并渲染。
+- **已有滚动网页只转视频**：
+  1. 在网页目录准备 `script.json`（口播稿、`s` 区间、`s_anchors` 等字段完整说明见 `SKILL.md` 与 `references/script-guide.md`）。
 2. 生成连续配音与时间轴：
    ```bash
    python scripts/build_timeline.py /path/to/script.json --workdir /path/to/build
@@ -88,11 +91,16 @@ README.md                       项目说明文档
 LICENSE                         MIT 许可证
 references/
   script-guide.md               script.json 字段、s_anchors 语法、参数表与避坑参考
+  craft.md                      滚动网页动效与排版规范（整合自 cinematic-scroll）
+  media.md                      首尾帧母图与无缝影片素材制作指南（整合自 cinematic-scroll）
+  prompts/*.md                  10 套 MotionSites 滚动设计完整 prompt（分层拆解/光丝/俯冲/环绕等）
 scripts/
   build_timeline.py             连续 TTS + WordBoundary 字对齐 + s 曲线 + SRT/人声轨
   render_ad.mjs                 虚拟时钟逐帧渲染 + 字幕/隐藏层 + ffmpeg 混流
   package.json                  Node 依赖声明（playwright-core）
-assets/vendor/
+assets/
+  scrub.js                      滚动逐帧影片解码画布引擎（WebCodecs + mp4box，整合自 cinematic-scroll）
+  vendor/
   mp4box.all.min.js             内置 mp4box.js 0.5.2（避免页面运行时从 CDN 拉取失败）
   LICENSE.mp4box.txt            mp4box.js 的 BSD-3-Clause 许可证
 examples/
@@ -109,11 +117,11 @@ examples/
 ## 成本与合规
 
 - **软件与配音成本**：`edge-tts` 免费（需联网访问微软语音接口），离线渲染全部本地 CPU 计算，无 API 调用费。
-- **素材成本**：本工具只负责「配音 + 网页成片渲染」，网页本身的图片/视频素材成本由上游素材生成方式决定。
+- **素材成本**：若走一条龙建网页模式，图片/影片素材成本取决于所选模板与生成工具（纯代码模板如 Ambrel 无需生成影片；首尾帧影片模板需 4–5 张 still + 若干段 i2v 视频）。
 - **商用提示**：`edge-tts` 使用微软在线语音服务，适合预览与演示；大规模商业投放前请确认语音服务商用条款或接入企业采购的 TTS（产出符合相同 `timeline.json` 结构即可）。第三方组件 `mp4box.js` 采用 BSD-3-Clause 许可证，其原始版权声明见 `assets/vendor/LICENSE.mp4box.txt`。
 
 ## License
 
-MIT（第三方内置文件 `mp4box.all.min.js` 适用其自身的 BSD-3-Clause 许可证）。
+MIT（第三方内置文件 `mp4box.all.min.js` 适用其自身的 BSD-3-Clause 许可证；整合自 Motionsites-AI/cinematic-scroll 的模板 prompt、`scrub.js`、`craft.md`、`media.md` 适用原项目 MIT 许可证，原文见 `LICENSE-cinematic-scroll.txt`）。
 
 感谢 https://linux.do 社区支持
