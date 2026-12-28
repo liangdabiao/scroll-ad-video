@@ -9,6 +9,8 @@
 
 滚动效网页： https://liangdabiao.github.io/scroll-ad-video/ 
 
+新案例·新会陈皮网页： https://liangdabiao.github.io/scroll-ad-video/chenpi/ 
+
 <img width="2103" height="1134" alt="image" src="https://github.com/user-attachments/assets/5b008bab-5595-46df-810f-84590a8c8fc3" />
 
 
