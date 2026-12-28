@@ -3,6 +3,12 @@
 本skill先制作滚动效广告网页，然后把「滚动就是播放键」的叙事网页（cinematic scroll / scrollytelling 网站）制作成带连贯口播配音、同步字幕和轻背景音乐的 **16:9 横屏 / 9:16 竖屏产品广告短视频 MP4**。
 灵感来自：Motionsites-AI/cinematic-scroll ，它是制作动效网页，我思考，为什么不直接再进一步，动效网页转为 动效视频！ 然后就做出来了，效果不错！
 
+## 最简单用法：
+
+在 AI Agent : : 基于这个网页的风格和内容， 制作一个 动效滚动效果 的 新网页 index， 然后再基于它来进行 视频制作， 我现在给你例子：： https://qiaoxintang.com/
+
+在 AI Agent : : 直接把你的店铺商品链接发给这个skill, 它就会给你制作广告片
+
 ## 交付产品：  
 
 视频例子： https://www.bilibili.com/video/BV1cB1ZzaESs/ 
