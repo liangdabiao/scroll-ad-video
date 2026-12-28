@@ -1,0 +1,10 @@
+{
+  "name": "scroll-ad-video-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministic frame-by-frame web renderer for scroll-ad-video (playwright-core + ffmpeg)",
+  "license": "MIT",
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

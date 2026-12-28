@@ -1,0 +1,81 @@
+# 滚动效广告视频（scroll-ad-video）
+
+把「滚动就是播放键」的叙事网页（cinematic scroll / scrollytelling 网站）制作成带连贯口播配音、同步字幕和轻背景音乐的 **16:9 横屏 / 9:16 竖屏产品广告短视频 MP4**。
+
+## 是什么与能力
+
+- **只做网页转视频，零素材生成**：本工具从不调用任何生图或生视频模型，也不修改网页的动效逻辑。输入一个现成的滚动网页（纯代码 Canvas/WebGL/three.js 动效，或滚动逐帧擦片影片），输出带配音字幕的 MP4 广告片。
+- **离线逐帧精确渲染，不是实时录屏**：注入虚拟时钟接管 `requestAnimationFrame`、Web Animations 与 `performance.now`，按帧推进滚动进度 `s`，调用 CDP 截图管道喂给 ffmpeg。无掉帧、无拖影、音画零漂移。
+- **保留网页全部 DOM 与代码特效**：不像 ffmpeg 重剪 mp4 会丢掉 HTML 大字、引线标签与纯代码 Canvas 场景，本工具直接在浏览器里拍原页面。
+- **整篇连续配音**：使用免费的 `edge-tts` 将整篇口播稿一次性合成（语调连贯、自然换气），再按词级时间戳把画面切幕与滚动锚点卡进句间停顿，杜绝「一段一段念」。
+- **双画幅原生支持**：16:9（默认 1920×1080）与 9:16（默认 1080×1920），支持按画幅注入 CSS 与隐藏网页专属 UI（聊天球、假按钮等）。
+- **不绑定特定上游 skill**：输入是任意本地网站目录（含 `index.html`）或 http(s) 地址。既兼容 `cinematic-scroll-websites` 产出的页面（支持 `scrub.js` 的 `window.__film` 就绪检测、mp4box 本地接管、`window.lenis` / `window.__lenis`），也兼容其他滚动驱动页面。
+
+## 依赖与安装
+
+系统需自备（不随仓库分发）：
+- Node.js ≥ 18
+- Python ≥ 3.9（并安装 `edge-tts`：`pip install edge-tts`）
+- `ffmpeg` 与 `ffprobe`（加入 PATH）
+- 本机官方 **Google Chrome**（自带 H.264 解码，供 WebCodecs 解码影片使用；也可通过 `--chrome` 指定路径）
+
+安装本 skill：
+1. 将本仓库克隆或复制到技能目录（例如 `~/.workbuddy/skills/scroll-ad-video/`，或作为 Claude Code / 其他支持 SKILL.md 的 Agent 的技能目录）。注意：**仓库根目录本身就是 skill 根目录**（`SKILL.md` 在根下）。
+2. 安装 Node 渲染依赖（只需一次，`playwright-core` 不下载浏览器）：
+   ```bash
+   cd scripts && npm install --omit=dev
+   ```
+
+## 快速开始
+
+1. 在网页目录准备 `script.json`（口播稿、`s` 区间、`s_anchors` 等字段完整说明见 `SKILL.md` 与 `references/script-guide.md`）。
+2. 生成连续配音与时间轴：
+   ```bash
+   python scripts/build_timeline.py /path/to/script.json --workdir /path/to/build
+   # macOS / Linux 也可用 python3
+   ```
+3. 逐帧渲染并混流：
+   ```bash
+   node scripts/render_ad.mjs --site /path/to/site --timeline /path/to/build/timeline.json --aspect 16:9 --out ad-16x9.mp4
+   node scripts/render_ad.mjs --site /path/to/site --timeline /path/to/build/timeline.json --aspect 9:16 --out ad-9x16.mp4 --bgm /path/to/bgm.wav
+   ```
+4. 每次运行会在 `<输出名>_qc/` 自动导出片头、各幕中点、片尾截图供验收。
+
+## 内置参考案例：AURA H1 耳机广告
+
+仓库自带一个完整可复跑的参考案例 `examples/aura-h1/`（虚构耳机产品「AURA H1」，50.2 秒、7 幕、16:9 与 9:16 双画幅），展示「产品全程在场 + 生图素材与代码动效分工 + 词级口播卡切幕」的做法：
+
+- **压缩参考成片**（CRF 27 压缩便于仓库分发）：
+  - [16:9 横屏 1920×1080 MP4](examples/aura-h1/videos/aura-h1-ad-16x9.mp4)
+  - [9:16 竖屏 1080×1920 MP4](examples/aura-h1/videos/aura-h1-ad-9x16.mp4)
+- **完整源文件**：网页 `index.html`、产品图与字体 `assets/`、`script.json`（含 `s_anchors` 与 `"t:秒数"` 锚点）、已生成的人声轨 `voice.m4a` / BGM `bgm.m4a` / `timeline.json`、抽帧截图与案例说明。
+- **拿来即用**：无需重新请求 TTS，直接执行 `examples/aura-h1/README.md` 里的渲染命令即可在本机重渲两版视频，或用 `script.json` 改口播重跑。
+
+## 目录结构
+
+```
+SKILL.md                        Agent 执行主文档（流程、规则、验收清单）
+README.md                       项目说明文档
+LICENSE                         MIT 许可证
+references/
+  script-guide.md               script.json 字段、s_anchors 语法、参数表与避坑参考
+scripts/
+  build_timeline.py             连续 TTS + WordBoundary 字对齐 + s 曲线 + SRT/人声轨
+  render_ad.mjs                 虚拟时钟逐帧渲染 + 字幕/隐藏层 + ffmpeg 混流
+  package.json                  Node 依赖声明（playwright-core）
+assets/vendor/
+  mp4box.all.min.js             内置 mp4box.js 0.5.2（避免页面运行时从 CDN 拉取失败）
+  LICENSE.mp4box.txt            mp4box.js 的 BSD-3-Clause 许可证
+examples/
+  aura-h1/                      完整参考案例：AURA H1 耳机广告（网页、素材、脚本、人声轨、压缩成片、截图）
+```
+
+## 成本与合规
+
+- **软件与配音成本**：`edge-tts` 免费（需联网访问微软语音接口），离线渲染全部本地 CPU 计算，无 API 调用费。
+- **素材成本**：本工具只负责「配音 + 网页成片渲染」，网页本身的图片/视频素材成本由上游素材生成方式决定。
+- **商用提示**：`edge-tts` 使用微软在线语音服务，适合预览与演示；大规模商业投放前请确认语音服务商用条款或接入企业采购的 TTS（产出符合相同 `timeline.json` 结构即可）。第三方组件 `mp4box.js` 采用 BSD-3-Clause 许可证，其原始版权声明见 `assets/vendor/LICENSE.mp4box.txt`。
+
+## License
+
+MIT（第三方内置文件 `mp4box.all.min.js` 适用其自身的 BSD-3-Clause 许可证）。
