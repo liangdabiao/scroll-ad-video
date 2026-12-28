@@ -32,7 +32,7 @@ description: 滚动效广告视频（内置 cinematic-scroll 网页模板与滚�
 
 > **完整参考案例（两个不同风格与素材路径，均含网页成品与压缩成片）**：
 > - `examples/aura-h1/`：科技数码（AURA H1 降噪耳机，50.2s）。在线网页：https://liangdabiao.github.io/scroll-ad-video/ 。展示抠图产品跨幕复用、爆炸图引线、多配色交叉淡化、`s_anchors` 含 `"t:秒数"` 与 `sToTime/sAtTime` 反推。
-> - `examples/chenpi/`：东方风物/食品茶饮（新会陈皮，55.3s，基于用户 3 张实拍图制作）。在线网页：https://liangdabiao.github.io/scroll-ad-video/chenpi/ 。展示实拍包装原字保留（径向遮罩融底）+ i2i 透明底单瓣母图、中文字体 `text=` 子集化（约 78KB）、`__SUBS` 分句时间戳反推关键词 `kwTime()` 点亮卡片、宋体衬线标题风。
+> - `examples/chenpi/`：东方风物/食品茶饮（新会陈皮 · 产品分层爆炸，43.1s，采用内置 Ember & Bun 滚动模板重做）。在线网页：https://liangdabiao.github.io/scroll-ad-video/chenpi/ 。展示「油胞／外皮／内囊／三瓣相连四层沿纵轴炸开 + 引线标注依次展开」、`clip-path` 圆形虹膜与横扫转场、年数计数与标签点亮、深焙褐暖金暗调配色、纯 `s` 驱动的双画幅布局（竖屏暗底保证终章文字对比度）与 Noto Serif SC 子集字体（约 44KB）。
 > 做产品广告前先看对应品类的案例 README、`script.json` 与 `index.html` 复用结构。
 > 参考案例固定保留 `aura-h1`、`chenpi` 两个即可；之后做的新产品案例不要默认拷入 `examples/`（除非用户明确要求），避免仓库膨胀。
 > 注意：两个案例展示的是「上游网页 + 成片」的完整结果与排版规范。模式 B（用户给了现成网页）不要重写其动效；模式 A 的网页由你按第 0 步搭建。无论哪种模式，只要网页在配合口播时做了优化，**都必须把最终优化后的网页目录（含 `index.html` 与本地素材）作为成品交付给用户**。
