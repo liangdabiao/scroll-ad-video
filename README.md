@@ -1,6 +1,13 @@
 # 滚动效广告视频（scroll-ad-video）
 
 把「滚动就是播放键」的叙事网页（cinematic scroll / scrollytelling 网站）制作成带连贯口播配音、同步字幕和轻背景音乐的 **16:9 横屏 / 9:16 竖屏产品广告短视频 MP4**。
+灵感来自：Motionsites-AI/cinematic-scroll ，它是制作动效网页，我思考，为什么不直接再进一步，动效网页转为 动效视频！ 然后就做出来了，效果不错！
+
+## 交付产品：  
+
+视频例子： https://www.bilibili.com/video/BV1cB1ZzaESs/ 
+
+滚动效网页： https://liangdabiao.github.io/scroll-ad-video/ 
 
 ## 是什么与能力
 
@@ -9,7 +16,7 @@
 - **保留网页全部 DOM 与代码特效**：不像 ffmpeg 重剪 mp4 会丢掉 HTML 大字、引线标签与纯代码 Canvas 场景，本工具直接在浏览器里拍原页面。
 - **整篇连续配音**：使用免费的 `edge-tts` 将整篇口播稿一次性合成（语调连贯、自然换气），再按词级时间戳把画面切幕与滚动锚点卡进句间停顿，杜绝「一段一段念」。
 - **双画幅原生支持**：16:9（默认 1920×1080）与 9:16（默认 1080×1920），支持按画幅注入 CSS 与隐藏网页专属 UI（聊天球、假按钮等）。
-- **不绑定特定上游 skill**：输入是任意本地网站目录（含 `index.html`）或 http(s) 地址。既兼容 `cinematic-scroll-websites` 产出的页面（支持 `scrub.js` 的 `window.__film` 就绪检测、mp4box 本地接管、`window.lenis` / `window.__lenis`），也兼容其他滚动驱动页面。
+ 
 
 ## 依赖与安装
 
@@ -84,3 +91,5 @@ examples/
 ## License
 
 MIT（第三方内置文件 `mp4box.all.min.js` 适用其自身的 BSD-3-Clause 许可证）。
+
+感谢 https://linux.do 社区支持
