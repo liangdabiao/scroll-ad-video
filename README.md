@@ -43,8 +43,13 @@
 
 ## 内置参考案例：AURA H1 耳机广告
 
-仓库自带一个完整可复跑的参考案例 `examples/aura-h1/`（虚构耳机产品「AURA H1」，50.2 秒、7 幕、16:9 与 9:16 双画幅），展示「产品全程在场 + 生图素材与代码动效分工 + 词级口播卡切幕」的做法：
+**本 skill 的完整交付物包含两部分**：
+1. 带配音字幕的 **MP4 广告成片**（16:9 / 9:16）；
+2. **最终滚动网页成品 `index.html`（含整站 `assets/`）**——拍摄时的窄屏适配与对齐优化都会保留在网页里，用户可直接本地浏览或部署到 GitHub Pages 等静态托管在线分享。
 
+仓库自带一个完整可复跑的参考案例 `examples/aura-h1/`（虚构耳机产品「AURA H1」，50.2 秒、7 幕、16:9 与 9:16 双画幅），展示「产品全程在场 + 生图素材与代码动效分工 + 词级口播卡切幕」的做法，并已部署在线预览：
+
+- **在线预览滚动网页成品（GitHub Pages）**：<https://liangdabiao.github.io/scroll-ad-video/>（源文件即 `examples/aura-h1/index.html`，推送后由 GitHub Actions 自动发布）。
 - **压缩参考成片**（CRF 27 压缩便于仓库分发）：
   - [16:9 横屏 1920×1080 MP4](examples/aura-h1/videos/aura-h1-ad-16x9.mp4)
   - [9:16 竖屏 1080×1920 MP4](examples/aura-h1/videos/aura-h1-ad-9x16.mp4)

@@ -83,4 +83,7 @@ node <skill>/scripts/render_ad.mjs --site <网站目录> --timeline ./build/time
 2. **查音轨与时长**：`ffprobe` 确认视频流（H.264 yuv420p，分辨率 1920×1080 或 1080×1920，30fps）与音频流（AAC 48kHz）都在，时长与 `timeline.duration` 一致（误差 <0.1s）。
 3. **查人声连贯度（必做）**：跑 `ffmpeg -i build/voice.wav -af silencedetect=noise=-40dB:d=0.8 -f null -` 检查静音段——除片头 `start_pad` 和片尾定版留白外，中间**不应出现 ≥0.8s 的静音**（出现即说明口播被拆断，必须改回整篇连续合成）。
 4. 发现问题（如某个场景构图挤、字幕挡产品、滚动区间没走到最佳画面）就改 `script.json` 的 `waypoints`/`layouts` 或网页的窄屏布局，**重跑对应画幅**，改好再给。
-5. 交付：把 MP4 路径和文案里编造的卖点/价格提示一起给用户，说明口播音色和 BGM 来源。
+5. **交付（三类产物一起给，缺一不可）**：
+   - **视频成片 MP4**：16:9（及用户需要的 9:16）文件路径，用 `present_files` 呈现；
+   - **最终滚动网页 `index.html` 与整站目录**：用户同样要这份网页成品（用于本地打开、发给别人或自行部署到 GitHub Pages 等静态托管）。若拍摄时给网页做过窄屏排版、`window.__film` 暴露、`overflow-x: clip` 等优化，**必须把优化后的网页源文件保留/复制到交付目录**（例如与 MP4 同级的 `site/` 目录或直接更新用户网站目录），不要只留 MP4；同时在回复里给出本地预览方式（`python -m http.server 8000 --directory <网站目录>`）和部署建议；
+   - **文案说明**：列出实际口播稿、由你补写的卖点/价格提示供用户核对，并说明口播音色和 BGM 来源。
